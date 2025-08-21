@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Moses Nyaga - Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Prevent horizontal scrolling */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Custom Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(14px, 4vw, 16px);
+        }
+
+        /* Hamburger Animation */
+        .hamburger span {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Typing Animation */
+        .typing {
+            border-right: 2px solid #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* Gradient and Star Animation for Welcome Section */
+        #welcome {
+            position: relative;
+            background: linear-gradient(-45deg, #3B82F6, #10B981, #7C3AED, #F43F5E);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: illuminate 3s infinite;
+        }
+
+        @keyframes illuminate {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        .star:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .star:nth-child(2) { left: 20%; top: 30%; animation-delay: 0.3s; }
+        .star:nth-child(3) { left: 30%; top: 15%; animation-delay: 0.6s; }
+        .star:nth-child(4) { left: 40%; top: 25%; animation-delay: 0.9s; }
+        .star:nth-child(5) { left: 50%; top: 35%; animation-delay: 1.2s; }
+        .star:nth-child(6) { left: 60%; top: 20%; animation-delay: 1.5s; }
+        .star:nth-child(7) { left: 70%; top: 30%; animation-delay: 1.8s; }
+        .star:nth-child(8) { left: 80%; top: 25%; animation-delay: 2.1s; }
+        .star:nth-child(9) { left: 90%; top: 15%; animation-delay: 2.4s; }
+
+        /* Liquid Background for Contact */
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 10%, transparent 10.01%);
+            background-size: 30px 30px;
+            animation: liquid 10s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes liquid {
+            0% { background-position: 0 0; }
+            100% { background-position: -60px -60px; }
+        }
+
+        /* Smooth Fade-In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Quote Animation */
+        .quote {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .quote.active {
+            opacity: 1;
+        }
+
+        /* Menu Styling */
+        .nav-link {
+            font-weight: 700;
+        }
+
+        /* Contact Button Styling */
+        .contact-button {
+            font-weight: 700;
+            background: linear-gradient(45deg, #3B82F6, #10B981);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .contact-button:hover {
+            background: linear-gradient(45deg, #2563EB, #059669);
+            transform: scale(1.05);
+        }
+
+        /* Logo Styling */
+        .logo {
+            font-weight: 900;
+            background: linear-gradient(45deg, #3B82F6, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            font-size: clamp(1.5rem, 6vw, 1.75rem);
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: -4px;
+            width: clamp(30px, 10vw, 40px);
+            height: clamp(30px, 10vw, 40px);
+            background: linear-gradient(45deg, #3B82F6, #10B981);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 640px) {
+            .max-w-7xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-lg {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                max-width: 100%;
+            }
+
+            #welcome {
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+
+            #welcome h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            #quote-carousel {
+                font-size: clamp(1rem, 4vw, 1.25rem);
+            }
+
+            .timeline-item {
+                width: 100% !important;
+                padding-right: 0 !important;
+                padding-left: 2rem !important;
+                margin-left: 0 !important;
+            }
+
+            .timeline-item .absolute {
+                left: -0.75rem !important;
+                right: auto !important;
+            }
+
+            .timeline-line {
+                left: 0.5rem !important;
+                margin-left: 0 !important;
+            }
+
+            #mobile-nav {
+                width: 80%;
+                max-width: 250px;
+                top: 3.5rem;
+                right: 1rem;
+            }
+
+            .contact-button {
+                padding: 0.4rem 0.8rem;
+                font-size: clamp(0.875rem, 3.5vw, 0.95rem);
+            }
+
+            .star {
+                width: 3px;
+                height: 3px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center py-4">
+            <div class="logo">MN</div>
+            <div class="hamburger flex flex-col justify-around w-8 h-6 cursor-pointer md:hidden" id="hamburger">
+                <span class="w-full h-0.5 bg-gray-800"></span>
+                <span class="w-full h-0.5 bg-gray-800"></span>
+                <span class="w-full h-0.5 bg-gray-800"></span>
+            </div>
+            <nav id="nav-menu" class="hidden md:flex md:items-center space-x-6">
+                <a href="#about" class="nav-link text-gray-600 hover:text-blue-600 transition">About Me</a>
+                <a href="#experience" class="nav-link text-gray-600 hover:text-blue-600 transition">Experience</a>
+                <a href="#education" class="nav-link text-gray-600 hover:text-blue-600 transition">Education</a>
+                <a href="#references" class="nav-link text-gray-600 hover:text-blue-600 transition">References</a>
+                <a href="#contact" class="contact-button"><i class="fas fa-envelope"></i> Contact</a>
+            </nav>
+            <nav id="mobile-nav" class="hidden absolute top-16 right-4 bg-white shadow-lg rounded-lg p-4 md:hidden">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="#about" class="nav-link text-gray-600 hover:text-blue-600">About Me</a></li>
+                    <li><a href="#experience" class="nav-link text-gray-600 hover:text-blue-600">Experience</a></li>
+                    <li><a href="#education" class="nav-link text-gray-600 hover:text-blue-600">Education</a></li>
+                    <li><a href="#references" class="nav-link text-gray-600 hover:text-blue-600">References</a></li>
+                    <li><a href="#contact" class="contact-button"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Welcome Section -->
+    <section id="welcome" class="relative text-center py-48 text-white" style="width: 100%; max-width: 100%;">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="stars-container">
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+            <div class="star"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl sm:text-6xl font-bold mb-6">
+                Welcome, I'm <span class="typing" id="typing-name"></span>
+            </h1>
+            <div id="quote-carousel" class="text-xl sm:text-2xl italic">
+                <p class="quote active">"Innovate, create, and elevate."</p>
+                <p class="quote">"Building the future, one line of code at a time."</p>
+                <p class="quote">"Passion drives progress."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 fade-in">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-semibold text-center mb-8">About Me</h2>
+            <p class="text-lg text-gray-600 leading-relaxed">
+                Hello! I'm Moses Nyaga, a passionate software engineer with over 10 years of experience in web development. I specialize in creating responsive and user-friendly websites using modern technologies.
+            </p>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 bg-white fade-in">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-semibold text-center mb-8">Experience</h2>
+            <div class="relative">
+                <div class="absolute left-1/2 w-1 bg-blue-600 h-full -ml-0.5 timeline-line"></div>
+                <div class="space-y-8">
+                    <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md ml-8">
+                            <h3 class="text-xl font-semibold">Senior Developer at Tech Corp</h3>
+                            <p class="text-gray-500">2020 - Present</p>
+                            <p class="mt-2">Led a team of developers in building scalable web applications.</p>
+                        </div>
+                        <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 md:ml-auto pl-4 md:pl-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md mr-8">
+                            <h3 class="text-xl font-semibold">Web Developer at Innovate Inc.</h3>
+                            <p class="text-gray-500">2015 - 2020</p>
+                            <p class="mt-2">Developed and maintained company websites, improving user engagement by 40%.</p>
+                        </div>
+                        <div class="absolute -left-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 fade-in">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-semibold text-center mb-8">Education Background</h2>
+            <div class="relative">
+                <div class="absolute left-1/2 w-1 bg-blue-600 h-full -ml-0.5 timeline-line"></div>
+                <div class="space-y-8">
+                    <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md ml-8">
+                            <h3 class="text-xl font-semibold">Master's in Computer Science</h3>
+                            <p class="text-gray-500">University of Technology, 2013 - 2015</p>
+                        </div>
+                        <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 md:ml-auto pl-4 md:pl-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md mr-8">
+                            <h3 class="text-xl font-semibold">Bachelor's in Information Technology</h3>
+                            <p class="text-gray-500">State University, 2009 - 2013</p>
+                        </div>
+                        <div class="absolute -left-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" class="py-16 bg-white fade-in">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl font-semibold text-center mb-8">References</h2>
+            <div class="space-y-6">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <p class="text-gray-600">"Moses is an exceptional developer with great problem-solving skills." - Jane Smith, Manager at Tech Corp</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <p class="text-gray-600">"Highly recommend Moses for any web development role." - Mike Johnson, Colleague at Innovate Inc.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 relative" style="background: linear-gradient(135deg, #007BFF, #00c4b4); width: 100%; max-width: 100%;">
+        <div class="max-w-lg mx-auto px-4 sm:px-6 relative z-10">
+            <h2 class="text-3xl font-semibold text-center mb-8 text-white">Contact Me</h2>
+            <div class="space-y-4">
+                <input type="text" placeholder="Your Name" required class="w-full p-3 rounded-md bg-white bg-opacity-90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <input type="email" placeholder="Your Email" required class="w-full p-3 rounded-md bg-white bg-opacity-90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <textarea placeholder="Your Message" required class="w-full p-3 rounded-md bg-white bg-opacity-90 text-gray-800 h-32 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                <button type="button" onclick="alert('Message sent successfully!'); this.closest('form').reset();" class="w-full p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition flex items-center justify-center">
+                    <i class="fas fa-paper-plane mr-2"></i> Send Message
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Typing Animation
+        window.onload = function() {
+            const typingElement = document.getElementById('typing-name');
+            const text = "Moses Nyaga";
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    typingElement.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 100);
+                } else {
+                    typingElement.style.animation = 'blink 0.75s step-end infinite';
+                    typingElement.style.borderRight = '2px solid #fff';
+                }
+            }
+
+            typingElement.style.animation = 'none';
+            type();
+
+            // Quote Carousel
+            const quotes = document.querySelectorAll('#quote-carousel .quote');
+            let currentQuote = 0;
+
+            function showNextQuote() {
+                quotes[currentQuote].classList.remove('active');
+                currentQuote = (currentQuote + 1) % quotes.length;
+                quotes[currentQuote].classList.add('active');
+            }
+
+            setInterval(showNextQuote, 3000);
+        };
+
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobile-nav');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('hidden');
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                hamburger.classList.remove('active');
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Fade-In Animation on Scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(element => observer.observe(element));
+    </script>
+</body>
+</html>
