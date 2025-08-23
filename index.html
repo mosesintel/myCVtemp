@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Moses Nyaga - Professional Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
@@ -107,25 +107,6 @@
         .star:nth-child(8) { left: 80%; top: 25%; animation-delay: 2.1s; }
         .star:nth-child(9) { left: 90%; top: 15%; animation-delay: 2.4s; }
 
-        /* Liquid Background for Contact */
-        #contact::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, rgba(255,255,255,0.2) 10%, transparent 10.01%);
-            background-size: 30px 30px;
-            animation: liquid 10s linear infinite;
-            z-index: 0;
-        }
-
-        @keyframes liquid {
-            0% { background-position: 0 0; }
-            100% { background-position: -60px -60px; }
-        }
-
         /* Smooth Fade-In Animation */
         .fade-in {
             opacity: 0;
@@ -171,29 +152,103 @@
             transform: scale(1.05);
         }
 
-        /* Logo Styling */
+        /* Dropdown Styling */
+        .dropdown-container {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border-radius: 0.375rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            min-width: 150px;
+            z-index: 50;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-container:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Stylistic Logo */
         .logo {
+            font-family: 'Poppins', sans-serif;
             font-weight: 900;
-            background: linear-gradient(45deg, #3B82F6, #10B981);
+            font-size: clamp(2rem, 8vw, 2.5rem);
+            background: linear-gradient(45deg, #3B82F6, #10B981, #7C3AED);
+            background-size: 200% 200%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             position: relative;
             display: inline-flex;
             align-items: center;
-            font-size: clamp(1.5rem, 6vw, 1.75rem);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            animation: gradient 5s ease infinite;
         }
 
         .logo::before {
             content: '';
             position: absolute;
-            left: -8px;
-            top: -4px;
-            width: clamp(30px, 10vw, 40px);
-            height: clamp(30px, 10vw, 40px);
-            background: linear-gradient(45deg, #3B82F6, #10B981);
-            opacity: 0.1;
-            border-radius: 50%;
+            left: -12px;
+            top: -8px;
+            width: clamp(40px, 12vw, 50px);
+            height: clamp(40px, 12vw, 50px);
+            background: linear-gradient(45deg, #3B82F6, #10B981, #7C3AED);
+            opacity: 0.15;
+            border-radius: 20%;
+            transform: rotate(45deg);
             z-index: -1;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover::before {
+            transform: rotate(45deg) scale(1.1);
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #3B82F6, #10B981);
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+
+        /* Footer Styling */
+        footer {
+            background: #1a202c;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 1rem 0;
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+        }
+
+        footer a {
+            color: #10B981;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: #059669;
         }
 
         /* Responsive Adjustments */
@@ -250,6 +305,20 @@
                 width: 3px;
                 height: 3px;
             }
+
+            .dropdown-menu {
+                width: 100%;
+                left: 0;
+            }
+
+            .logo {
+                font-size: clamp(1.5rem, 6vw, 2rem);
+            }
+
+            .logo::before {
+                width: clamp(30px, 10vw, 40px);
+                height: clamp(30px, 10vw, 40px);
+            }
         }
     </style>
 </head>
@@ -269,7 +338,14 @@
                 <a href="#experience" class="nav-link text-gray-600 hover:text-blue-600 transition">Experience</a>
                 <a href="#education" class="nav-link text-gray-600 hover:text-blue-600 transition">Education</a>
                 <a href="#references" class="nav-link text-gray-600 hover:text-blue-600 transition">References</a>
-                <a href="#contact" class="contact-button"><i class="fas fa-envelope"></i> Contact</a>
+                <div class="dropdown-container">
+                    <a href="#" class="contact-button"><i class="fas fa-users"></i> CSP</a>
+                    <div class="dropdown-menu">
+                        <a href="https://kolfrica.com">Kolfrica</a>
+                        <a href="https://cybersasa.com">CyberSasa</a>
+                    </div>
+                </div>
+                <a href="https://wa.me/1234567890?text=Hi%20Moses,%20How%20are%20you?" class="contact-button"><i class="fab fa-whatsapp"></i> Contact</a>
             </nav>
             <nav id="mobile-nav" class="hidden absolute top-16 right-4 bg-white shadow-lg rounded-lg p-4 md:hidden">
                 <ul class="flex flex-col space-y-2">
@@ -277,7 +353,16 @@
                     <li><a href="#experience" class="nav-link text-gray-600 hover:text-blue-600">Experience</a></li>
                     <li><a href="#education" class="nav-link text-gray-600 hover:text-blue-600">Education</a></li>
                     <li><a href="#references" class="nav-link text-gray-600 hover:text-blue-600">References</a></li>
-                    <li><a href="#contact" class="contact-button"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <li>
+                        <div class="dropdown-container">
+                            <a href="#" class="contact-button"><i class="fas fa-users"></i> CSP</a>
+                            <div class="dropdown-menu">
+                                <a href="https://kolfrica.com">Kolfrica</a>
+                                <a href="https://cybersasa.com">CyberSasa</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="https://wa.me/1234567890?text=Hi%20Moses,%20How%20are%20you?" class="contact-button"><i class="fab fa-whatsapp"></i> Contact</a></li>
                 </ul>
             </nav>
         </div>
@@ -328,19 +413,59 @@
                 <div class="space-y-8">
                     <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
                         <div class="bg-white p-6 rounded-lg shadow-md ml-8">
-                            <h3 class="text-xl font-semibold">Senior Developer at Tech Corp</h3>
-                            <p class="text-gray-500">2020 - Present</p>
-                            <p class="mt-2">Led a team of developers in building scalable web applications.</p>
+                            <h3 class="text-xl font-semibold">Founder & Lead Developer at Zuricore, Genetts Tech Engineers</h3>
+                            <p class="text-gray-500">2023 - Present</p>
+                            <p class="mt-2">Founded and led development of innovative tech solutions, focusing on web and system applications.</p>
                         </div>
                         <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
                     </div>
                     <div class="relative w-full md:w-1/2 md:ml-auto pl-4 md:pl-8 timeline-item">
                         <div class="bg-white p-6 rounded-lg shadow-md mr-8">
-                            <h3 class="text-xl font-semibold">Web Developer at Innovate Inc.</h3>
-                            <p class="text-gray-500">2015 - 2020</p>
-                            <p class="mt-2">Developed and maintained company websites, improving user engagement by 40%.</p>
+                            <h3 class="text-xl font-semibold">ICT Officer at Scion Hospital</h3>
+                            <p class="text-gray-500">Oct 2022 - May 2023</p>
+                            <p class="mt-2">Managed IT infrastructure and supported system operations for hospital services.</p>
                         </div>
                         <div class="absolute -left-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md ml-8">
+                            <h3 class="text-xl font-semibold">System Developer at ACE Solutions Africa</h3>
+                            <p class="text-gray-500">Dec 2019 - Aug 2020</p>
+                            <p class="mt-2">Developed and optimized systems for business process automation.</p>
+                        </div>
+                        <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 md:ml-auto pl-4 md:pl-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md mr-8">
+                            <h3 class="text-xl font-semibold">Software Engineer (Contract) at Codefremics Uganda Branch</h3>
+                            <p class="text-gray-500">Dec 2017 - April 2018</p>
+                            <p class="mt-2">Developed software solutions for client projects in a fast-paced environment.</p>
+                        </div>
+                        <div class="absolute -left-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md ml-8">
+                            <h3 class="text-xl font-semibold">Asset Management Consultant (Contract) at Mediterranean Shipping Company</h3>
+                            <p class="text-gray-500">July 2017 - Oct 2017</p>
+                            <p class="mt-2">Consulted on asset management systems for Mombasa and Nairobi branches.</p>
+                        </div>
+                        <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 md:ml-auto pl-4 md:pl-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md mr-8">
+                            <h3 class="text-xl font-semibold">Web Developer & Assets Management Consultant at Netpaq Business System</h3>
+                            <p class="text-gray-500">Jan 2017 - July 2017</p>
+                            <p class="mt-2">Designed web applications and provided asset management consultancy.</p>
+                        </div>
+                        <div class="absolute -left-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md ml-8">
+                            <h3 class="text-xl font-semibold">Part-time Tutor for Web Development, MIS & Basic Electronics at Komarock College of Business Studies</h3>
+                            <p class="text-gray-500">2014 - 2016</p>
+                            <p class="mt-2">Taught courses in web development, management information systems, and basic electronics.</p>
+                        </div>
+                        <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
                     </div>
                 </div>
             </div>
@@ -363,10 +488,17 @@
                     </div>
                     <div class="relative w-full md:w-1/2 md:ml-auto pl-4 md:pl-8 timeline-item">
                         <div class="bg-white p-6 rounded-lg shadow-md mr-8">
-                            <h3 class="text-xl font-semibold">Bachelor's in Information Technology</h3>
-                            <p class="text-gray-500">State University, 2009 - 2013</p>
+                            <h3 class="text-xl font-semibold">BSc. Mathematics & Computer Science</h3>
+                            <p class="text-gray-500">Jomo Kenyatta University of Agriculture and Technology (JKUAT), 2009 - 2013</p>
                         </div>
                         <div class="absolute -left-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
+                    </div>
+                    <div class="relative w-full md:w-1/2 pr-4 md:pr-8 timeline-item">
+                        <div class="bg-white p-6 rounded-lg shadow-md ml-8">
+                            <h3 class="text-xl font-semibold">Kenya Certificate of Secondary Education (KCSE)</h3>
+                            <p class="text-gray-500">Siakago Boys High School</p>
+                        </div>
+                        <div class="absolute -right-3 top-4 w-6 h-6 bg-white border-4 border-blue-600 rounded-full"></div>
                     </div>
                 </div>
             </div>
@@ -379,29 +511,24 @@
             <h2 class="text-3xl font-semibold text-center mb-8">References</h2>
             <div class="space-y-6">
                 <div class="bg-gray-50 p-6 rounded-lg shadow-md">
-                    <p class="text-gray-600">"Moses is an exceptional developer with great problem-solving skills." - Jane Smith, Manager at Tech Corp</p>
+                    <p class="text-gray-600">"Moses demonstrated outstanding technical expertise and dedication." - Aluke, Codefremics, Kampala</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-lg shadow-md">
-                    <p class="text-gray-600">"Highly recommend Moses for any web development role." - Mike Johnson, Colleague at Innovate Inc.</p>
+                    <p class="text-gray-600">"Moses was instrumental in enhancing our IT systems with professionalism." - Augustine Kinyua, Scion Hospital</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <p class="text-gray-600">"Moses is a highly skilled and reliable professional with a strong work ethic." - Trufenah Mulamwa, HRBP Consultant</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 relative" style="background: linear-gradient(135deg, #007BFF, #00c4b4); width: 100%; max-width: 100%;">
-        <div class="max-w-lg mx-auto px-4 sm:px-6 relative z-10">
-            <h2 class="text-3xl font-semibold text-center mb-8 text-white">Contact Me</h2>
-            <div class="space-y-4">
-                <input type="text" placeholder="Your Name" required class="w-full p-3 rounded-md bg-white bg-opacity-90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                <input type="email" placeholder="Your Email" required class="w-full p-3 rounded-md bg-white bg-opacity-90 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                <textarea placeholder="Your Message" required class="w-full p-3 rounded-md bg-white bg-opacity-90 text-gray-800 h-32 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
-                <button type="button" onclick="alert('Message sent successfully!'); this.closest('form').reset();" class="w-full p-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition flex items-center justify-center">
-                    <i class="fas fa-paper-plane mr-2"></i> Send Message
-                </button>
-            </div>
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <p>@2025. Powered by <a href="#" target="_blank">G-Creator2.50</a></p>
         </div>
-    </section>
+    </footer>
 
     <!-- JavaScript -->
     <script>
